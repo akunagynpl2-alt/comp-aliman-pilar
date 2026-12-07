@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($settings['site_name'] ?? config('app.name')).' — Pilar Penopang Acara Anda')
+@section('title', $settings['site_name'] ?? config('app.name', 'Aliman Pilar Production'))
 @section('description', $settings['site_description'] ?? 'Sewa tenda event, genset, LED screen, sound system, panggung, dan perlengkapan produksi. Konsultasi langsung dengan Aliman Pilar Production.')
 
 @section('content')

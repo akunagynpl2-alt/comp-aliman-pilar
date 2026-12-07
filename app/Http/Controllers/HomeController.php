@@ -45,12 +45,11 @@ class HomeController extends Controller
         $totalProducts = (clone $productsWithPhotos)->count();
 
         $siteName = SiteSetting::get('site_name', 'Aliman Pilar Production');
-        $tagline = SiteSetting::get('site_tagline', 'Pilar Penopang Acara Anda');
 
-        SEOMeta::setTitle($siteName.' — '.$tagline);
+        SEOMeta::setTitle($siteName);
         SEOMeta::setDescription(SiteSetting::get('site_description'));
         SEOMeta::setKeywords(SiteSetting::get('site_keywords'));
-        OpenGraph::setTitle($siteName.' — '.$tagline);
+        OpenGraph::setTitle($siteName);
         OpenGraph::setDescription(SiteSetting::get('site_description'));
 
         return view('home', compact(

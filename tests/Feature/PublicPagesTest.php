@@ -348,6 +348,18 @@ class PublicPagesTest extends TestCase
             ->assertDontSee('aria-label="YouTube"', false);
     }
 
+    public function test_homepage_browser_title_contains_only_the_company_name(): void
+    {
+        $this->withoutVite();
+        $this->seed(SiteSettingSeeder::class);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('<title>Aliman Pilar Production</title>', false)
+            ->assertDontSee("It's Over 9000!", false)
+            ->assertDontSee('Pilar Penopang Acara Anda</title>', false);
+    }
+
     public function test_whatsapp_cta_links_directly_to_active_number_without_a_popup(): void
     {
         $this->withoutVite();
