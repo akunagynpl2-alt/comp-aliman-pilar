@@ -167,23 +167,6 @@
     </div>
 </section>
 
-@if($testimonials->isNotEmpty())
-<section class="section-wrap bg-charcoal">
-    <div class="section-inner">
-        <div class="mb-10"><p class="text-xs uppercase tracking-[.3em] text-gold">Cerita pelanggan</p><h2 class="mt-3 font-heading text-3xl text-white md:text-4xl">Kolaborasi yang dirasakan<br>dari setiap detail.</h2></div>
-        <div class="grid gap-5 md:grid-cols-2">
-            @foreach($testimonials->take(4) as $testimonial)
-                <figure class="border-l border-gold/60 bg-charcoal-100 p-6 md:p-8">
-                    <div class="text-sm tracking-[.25em] text-gold" aria-label="Penilaian {{ $testimonial->rating }} dari 5">{{ str_repeat('★', $testimonial->rating) }}<span class="text-white/20">{{ str_repeat('★', 5 - $testimonial->rating) }}</span></div>
-                    <blockquote class="mt-4 font-heading text-xl leading-relaxed text-white">“{{ $testimonial->content }}”</blockquote>
-                    <figcaption class="mt-6 text-xs uppercase tracking-wider text-white/45">{{ $testimonial->client_name }} · {{ $testimonial->client_title }}</figcaption>
-                </figure>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
-
 @if($clients->isNotEmpty())
 <section class="border-y border-white/[.06] bg-charcoal-100 py-12">
     <div class="section-inner">

@@ -163,6 +163,15 @@ class PublicPagesTest extends TestCase
             'is_featured' => true,
             'is_active' => true,
         ]);
+        Testimonial::create([
+            'client_name' => 'Klien Terverifikasi',
+            'client_title' => 'Penyelenggara acara',
+            'event_type' => 'Corporate',
+            'content' => 'Kutipan testimoni yang telah disetujui.',
+            'rating' => 5,
+            'is_featured' => true,
+            'is_active' => true,
+        ]);
         $client = Client::create([
             'name' => '[CONTOH] Nama klien 01',
             'is_active' => true,
@@ -173,6 +182,7 @@ class PublicPagesTest extends TestCase
             ->assertDontSee('PLACEHOLDER TESTIMONI')
             ->assertDontSee('[CONTOH] Nama klien 01')
             ->assertDontSee('Cerita pelanggan')
+            ->assertDontSee('Kutipan testimoni yang telah disetujui.')
             ->assertDontSee('Rencana produksi dimulai dari kebutuhan Anda.');
 
         $this->seed([
