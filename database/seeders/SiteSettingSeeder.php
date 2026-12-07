@@ -25,7 +25,7 @@ class SiteSettingSeeder extends Seeder
             ['key' => 'email',               'value' => 'pilarproduction@gmail.com',             'group' => 'contact', 'type' => 'text',    'label' => 'Email Utama'],
             ['key' => 'email_secondary',     'value' => '',                                      'group' => 'contact', 'type' => 'text',    'label' => 'Email Penjualan'],
             ['key' => 'phone_main',          'value' => '628119275730',                          'group' => 'contact', 'type' => 'text',    'label' => 'Telepon Utama'],
-            ['key' => 'operating_hours',     'value' => 'Isi jam operasional resmi perusahaan',   'group' => 'contact', 'type' => 'textarea', 'label' => 'Jam Operasional (ganti sebelum publikasi)'],
+            ['key' => 'operating_hours',     'value' => '24 jam, setiap hari',                    'group' => 'contact', 'type' => 'textarea', 'label' => 'Jam Operasional Perusahaan'],
             ['key' => 'instagram',           'value' => '',                                      'group' => 'contact', 'type' => 'text',    'label' => 'Instagram resmi'],
             ['key' => 'facebook',            'value' => '',                                 'group' => 'contact', 'type' => 'text',    'label' => 'Facebook'],
             ['key' => 'youtube',             'value' => '',                                 'group' => 'contact', 'type' => 'text',    'label' => 'YouTube'],

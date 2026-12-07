@@ -12,7 +12,7 @@
                 <div><p class="text-xs uppercase tracking-widest text-gold">Alamat</p><p class="mt-1 leading-6 text-white/65">{{ $settings['address'] ?: 'Alamat kantor belum diatur' }}</p></div>
                 <div><p class="text-xs uppercase tracking-widest text-gold">Email</p><p class="mt-1 text-white">{{ $settings['email'] ?: 'Email belum diatur' }}</p></div>
                 <div><p class="text-xs uppercase tracking-widest text-gold">Area layanan</p><p class="mt-1 leading-6 text-white/65">{{ $settings['service_areas'] ?: 'Area layanan akan diperbarui.' }}</p></div>
-                <div><p class="text-xs uppercase tracking-widest text-gold">Jam operasional</p><p class="mt-1 leading-6 text-white/65">{{ $settings['operating_hours'] ?: 'Senin–Sabtu, 08.00–20.00 WIB' }}</p></div>
+                <div><p class="text-xs uppercase tracking-widest text-gold">Jam operasional</p><p class="mt-1 leading-6 text-white/65">{{ $settings['operating_hours'] ?: '24 jam, setiap hari' }}</p></div>
             </div>
         </div>
 

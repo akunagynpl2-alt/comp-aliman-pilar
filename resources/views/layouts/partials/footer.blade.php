@@ -112,7 +112,7 @@
 
                 <div class="border-t border-white/10 pt-5">
                     <p class="font-body text-xs text-white/40 uppercase tracking-widest mb-2">Jam Operasional</p>
-                    <p class="font-body text-sm text-white/60">{{ $settings['operating_hours'] ?: 'Senin–Sabtu: 08.00–20.00 WIB' }}</p>
+                    <p class="font-body text-sm text-white/60">{{ $settings['operating_hours'] ?: '24 jam, setiap hari' }}</p>
                 </div>
             </div>
         </div>

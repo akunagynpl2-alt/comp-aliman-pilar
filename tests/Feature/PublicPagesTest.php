@@ -7,6 +7,7 @@ use App\Models\BlogPost;
 use App\Models\Category;
 use App\Models\Portfolio;
 use App\Models\Product;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Database\Seeders\BlogSeeder;
 use Database\Seeders\CategorySeeder;
@@ -135,6 +136,12 @@ class PublicPagesTest extends TestCase
             2,
             Product::where('slug', 'ac-standing-5-pk')->firstOrFail()->getMedia('images')
         );
+        $this->assertSame('24 jam, setiap hari', SiteSetting::get('operating_hours'));
+        $this->assertSame(2, BlogPost::published()->count());
+        $tentPost = BlogPost::published()->where('title', 'like', '%Tenda%')->firstOrFail();
+        $generatorPost = BlogPost::published()->where('title', 'like', '%Genset%')->firstOrFail();
+        $this->assertTrue($tentPost->hasMedia('featured_image'));
+        $this->assertTrue($generatorPost->hasMedia('featured_image'));
         $home = $this->get('/')->assertOk()->assertSee('[CONTOH] Nama klien 01');
         foreach ([
             'AC Standing 5 PK',
@@ -169,6 +176,11 @@ class PublicPagesTest extends TestCase
         $this->get(route('portfolio.index'))->assertOk();
         $this->get(route('portfolio.show', Portfolio::firstOrFail()))->assertOk();
         $this->get(route('blog.show', BlogPost::published()->firstOrFail()))->assertOk();
+        $this->get(route('blog.index'))
+            ->assertOk()
+            ->assertSee('Panduan acara')
+            ->assertDontSee('[CONTOH] 7 Tips')
+            ->assertDontSee('[CONTOH] Panduan Menghitung');
         $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml');
     }
 
@@ -201,7 +213,7 @@ class PublicPagesTest extends TestCase
 
         $this->assertSame(4, BlogCategory::count());
         $this->assertSame(0, BlogPost::count());
-        $this->assertStringContainsString('Artikel contoh dilewati', Artisan::output());
+        $this->assertStringContainsString('Artikel blog dilewati', Artisan::output());
     }
 
     public function test_contact_page_shows_the_configured_phone_address_and_map(): void
@@ -214,6 +226,7 @@ class PublicPagesTest extends TestCase
             ->assertSee('628119275730')
             ->assertSee('pilarproduction@gmail.com')
             ->assertSee('Jalan Serut No.78 Pondok Ranggon, Cipayung Jakarta Timur')
+            ->assertSee('24 jam, setiap hari')
             ->assertSee('https://www.google.com/maps?q=')
             ->assertSee('Buka petunjuk arah di Google Maps');
 

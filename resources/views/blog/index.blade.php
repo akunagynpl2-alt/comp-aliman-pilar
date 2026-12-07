@@ -3,7 +3,7 @@
 @section('content')
 <section class="bg-charcoal py-28 md:py-36">
     <div class="section-inner">
-        <p class="text-xs uppercase tracking-[.3em] text-gold">Catatan produksi</p>
+        <p class="text-xs uppercase tracking-[.3em] text-gold">Panduan acara</p>
         <h1 class="mt-4 font-heading text-4xl font-bold text-white md:text-6xl">Ide baik membuat<br><span class="text-gold-gradient">acara lebih berarti.</span></h1>
         <form method="GET" class="mt-8 grid gap-3 sm:grid-cols-[1fr_260px_auto]">
             <label class="sr-only" for="article-search">Cari artikel</label>

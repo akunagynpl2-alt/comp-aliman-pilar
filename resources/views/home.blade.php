@@ -244,7 +244,7 @@
 <section class="section-wrap bg-charcoal-100">
     <div class="section-inner">
         <div class="mb-9 flex items-end justify-between gap-4">
-            <div><p class="text-xs uppercase tracking-[.3em] text-gold">Catatan produksi</p><h2 class="mt-3 font-heading text-3xl text-white md:text-4xl">Bekal untuk acara<br>yang lebih matang.</h2></div>
+            <div><p class="text-xs uppercase tracking-[.3em] text-gold">Panduan acara</p><h2 class="mt-3 font-heading text-3xl text-white md:text-4xl">Bekal untuk acara<br>yang lebih matang.</h2></div>
             <a href="{{ route('blog.index') }}" class="hidden text-xs uppercase tracking-widest text-gold sm:block">Baca semua artikel &rarr;</a>
         </div>
         <div class="grid gap-5 md:grid-cols-3">
