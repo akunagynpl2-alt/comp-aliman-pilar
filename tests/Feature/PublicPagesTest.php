@@ -172,7 +172,8 @@ class PublicPagesTest extends TestCase
             ->assertOk()
             ->assertDontSee('PLACEHOLDER TESTIMONI')
             ->assertDontSee('[CONTOH] Nama klien 01')
-            ->assertSee('Rencana produksi dimulai dari kebutuhan Anda.');
+            ->assertDontSee('Cerita pelanggan')
+            ->assertDontSee('Rencana produksi dimulai dari kebutuhan Anda.');
 
         $this->seed([
             PortfolioSeeder::class,

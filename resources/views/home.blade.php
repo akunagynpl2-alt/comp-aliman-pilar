@@ -182,17 +182,6 @@
         </div>
     </div>
 </section>
-@else
-<section class="section-wrap bg-charcoal">
-    <div class="section-inner grid gap-8 border border-gold/20 bg-charcoal-100 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-10">
-        <div>
-            <p class="text-xs uppercase tracking-[.3em] text-gold">Persiapan acara</p>
-            <h2 class="mt-3 max-w-2xl font-heading text-3xl leading-tight text-white md:text-4xl">Rencana produksi dimulai dari kebutuhan Anda.</h2>
-            <p class="mt-4 max-w-2xl leading-7 text-white/55">Ceritakan jenis acara, lokasi, tanggal, dan perlengkapan yang diperlukan. Tim kami akan membantu mengecek ketersediaan serta membahas koordinasi teknis.</p>
-        </div>
-        <x-whatsapp-cta class="btn-gold justify-center text-xs" label="Diskusikan kebutuhan acara" message="Halo Aliman Pilar Production, saya ingin mendiskusikan kebutuhan perlengkapan untuk acara saya." />
-    </div>
-</section>
 @endif
 
 @if($clients->isNotEmpty())
