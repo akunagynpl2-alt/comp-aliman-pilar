@@ -108,13 +108,16 @@ class ProductPhotoSeeder extends Seeder
                     throw new RuntimeException("Foto produk tidak ditemukan: {$path}");
                 }
 
-                $alreadyAdded = $product->getMedia('images')->contains(
+                $existingMedia = $product->getMedia('images')->first(
                     fn ($media) => $media->getCustomProperty('source_file') === $filename
                 );
+                $requiredConversion = config('media.conversions_enabled', true) ? 'large' : '';
 
-                if ($alreadyAdded) {
+                if ($existingMedia && is_file($existingMedia->getPath($requiredConversion))) {
                     continue;
                 }
+
+                $existingMedia?->delete();
 
                 $product->addMedia($path)
                     ->preservingOriginal()

@@ -19,6 +19,7 @@ use Database\Seeders\TestimonialSeeder;
 use Database\Seeders\WhatsappSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
@@ -169,6 +170,29 @@ class PublicPagesTest extends TestCase
         $this->get(route('portfolio.show', Portfolio::firstOrFail()))->assertOk();
         $this->get(route('blog.show', BlogPost::published()->firstOrFail()))->assertOk();
         $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml');
+    }
+
+    public function test_product_photo_seeder_restores_missing_media_files(): void
+    {
+        $this->seed([CategorySeeder::class, ProductSeeder::class, ProductPhotoSeeder::class]);
+
+        $product = Product::where('slug', 'tenda-konvensional')->firstOrFail();
+        $media = $product->getFirstMedia('images');
+        $this->assertNotNull($media);
+
+        Storage::disk($media->disk)->deleteDirectory(dirname($media->getPathRelativeToRoot()));
+        $this->assertFileDoesNotExist($media->getPath());
+
+        $this->seed(ProductPhotoSeeder::class);
+
+        $restoredMedia = $product->fresh()->getMedia('images')->first(
+            fn ($item) => $item->getCustomProperty('source_file') === 'tenda-konvensional.jpg'
+        );
+        $this->assertNotNull($restoredMedia);
+        $this->assertFileExists($restoredMedia->getPath());
+        if (config('media.conversions_enabled', true)) {
+            $this->assertFileExists($restoredMedia->getPath('large'));
+        }
     }
 
     public function test_blog_seeder_skips_posts_with_a_clear_warning_when_no_admin_exists(): void
