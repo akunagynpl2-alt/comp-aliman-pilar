@@ -22,7 +22,7 @@ class SiteSettingSeeder extends Seeder
 
             // Contact
             ['key' => 'address',             'value' => $address,                                'group' => 'contact', 'type' => 'textarea', 'label' => 'Alamat Kantor'],
-            ['key' => 'email',               'value' => '',                                      'group' => 'contact', 'type' => 'text',    'label' => 'Email Utama'],
+            ['key' => 'email',               'value' => 'pilarproduction@gmail.com',             'group' => 'contact', 'type' => 'text',    'label' => 'Email Utama'],
             ['key' => 'email_secondary',     'value' => '',                                      'group' => 'contact', 'type' => 'text',    'label' => 'Email Penjualan'],
             ['key' => 'phone_main',          'value' => '628119275730',                          'group' => 'contact', 'type' => 'text',    'label' => 'Telepon Utama'],
             ['key' => 'operating_hours',     'value' => 'Isi jam operasional resmi perusahaan',   'group' => 'contact', 'type' => 'textarea', 'label' => 'Jam Operasional (ganti sebelum publikasi)'],

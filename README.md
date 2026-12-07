@@ -67,14 +67,16 @@ Vercel tidak menyediakan runtime Laravel/PHP resmi. Konfigurasi project ini meng
 5. Setelah environment variables tersedia, jalankan migrasi dan seeder satu kali dengan koneksi ke database production (`php artisan migrate --force` dan `php artisan db:seed --force`). Pastikan bucket dapat menerima unggahan sebelum seeding foto produk.
 6. Deploy dan verifikasi halaman publik, login admin, upload foto asli, formulir kontak, sitemap, dan tautan WhatsApp.
 
-### Shared hosting cPanel
+### Shared hosting cPanel (termasuk Rumahweb)
 
 1. Pilih hosting dengan PHP 8.2+, ekstensi yang diperlukan, Composer, akses SSH/Terminal, MySQL, dan document root domain/subdomain yang dapat diarahkan ke folder `public` Laravel.
 2. Unggah source aplikasi **di luar** `public_html` bila memungkinkan. Arahkan document root domain ke folder `project/public`; jangan membuat folder aplikasi, `.env`, `vendor`, atau source privat dapat diakses publik.
-3. Buat database dan user MySQL di cPanel. Salin `.env.example` menjadi `.env`, lalu isi `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, `APP_KEY`, koneksi database, kredensial admin awal, serta nomor WhatsApp. Batasi izin file `.env`.
+3. Buat database dan user MySQL di cPanel Rumahweb, lalu berikan user akses ke database. Salin `.env.production.example` menjadi `.env` dan sesuaikan domain, nama database/user lengkap (termasuk prefix akun cPanel), password database, serta `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PHONE`, dan `ADMIN_PASSWORD`. Template mengatur email publik menjadi `pilarproduction@gmail.com`; migrasi juga mengisi email tersebut jika pengaturan kontak production sebelumnya kosong. Pengiriman email Gmail memerlukan App Password pada `MAIL_PASSWORD`. Batasi izin file `.env` dan jangan unggah file template sebagai `.env` tanpa mengganti placeholder.
 4. Melalui Terminal pada folder aplikasi, jalankan:
 
    ```sh
+   cp .env.production.example .env
+   php artisan key:generate --force
    composer install --no-dev --optimize-autoloader
    npm ci
    npm run build

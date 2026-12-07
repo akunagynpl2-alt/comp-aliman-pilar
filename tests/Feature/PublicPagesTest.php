@@ -188,6 +188,7 @@ class PublicPagesTest extends TestCase
         $this->get(route('contact.index'))
             ->assertOk()
             ->assertSee('628119275730')
+            ->assertSee('pilarproduction@gmail.com')
             ->assertSee('Jalan Serut No.78 Pondok Ranggon, Cipayung Jakarta Timur')
             ->assertSee('https://www.google.com/maps?q=')
             ->assertSee('Buka petunjuk arah di Google Maps');
