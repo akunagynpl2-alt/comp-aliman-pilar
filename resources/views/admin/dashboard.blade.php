@@ -17,6 +17,6 @@
             <article class="border border-white/10 bg-black/20 p-6"><p class="text-xs uppercase tracking-wider text-white/45">{{ $label }}</p><p class="mt-3 font-heading text-4xl text-gold">{{ number_format($stats[$key]) }}</p></article>
         @endforeach
     </div>
-    <div class="mt-9 border-l-2 border-gold pl-5 text-sm leading-6 text-white/55">Konten yang belum diverifikasi sebagai data perusahaan sebaiknya tetap ditandai sebagai contoh dan jangan ditayangkan sebagai klaim aktual.</div>
+    <div class="mt-9 border-l-2 border-gold pl-5 text-sm leading-6 text-white/55">Terbitkan portofolio dan testimoni hanya setelah data diverifikasi dan izin publikasinya dipastikan.</div>
 </div>
 @endsection

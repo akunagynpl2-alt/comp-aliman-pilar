@@ -26,10 +26,10 @@ class ShareSiteSettings
             'youtube'         => SiteSetting::get('youtube', ''),
             'operating_hours' => SiteSetting::get('operating_hours', ''),
             'service_areas'   => SiteSetting::get('service_areas', ''),
-            'stat_events'     => SiteSetting::get('stat_events', '500+'),
-            'stat_years'      => SiteSetting::get('stat_years', '10+'),
-            'stat_clients'    => SiteSetting::get('stat_clients', '200+'),
-            'stat_products'   => SiteSetting::get('stat_products', '1000+'),
+            'stat_events'     => SiteSetting::get('stat_events', ''),
+            'stat_years'      => SiteSetting::get('stat_years', ''),
+            'stat_clients'    => SiteSetting::get('stat_clients', ''),
+            'stat_products'   => SiteSetting::get('stat_products', ''),
         ]);
 
         // Share primary WhatsApp number

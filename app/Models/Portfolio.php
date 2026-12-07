@@ -67,6 +67,12 @@ class Portfolio extends Model implements HasMedia
         return $query->whereRaw('is_featured IS TRUE')->whereRaw('is_active IS TRUE');
     }
 
+    public function scopeDocumented($query)
+    {
+        return $query->whereHas('media', fn ($media) => $media
+            ->whereIn('collection_name', ['cover', 'images']));
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

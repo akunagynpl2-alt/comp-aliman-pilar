@@ -3,9 +3,9 @@
 @section('content')
 <section class="bg-charcoal py-28 md:py-36">
     <div class="section-inner">
-        <p class="text-xs uppercase tracking-[.3em] text-gold">Jejak kolaborasi</p>
-        <h1 class="mt-4 max-w-3xl font-heading text-4xl font-bold text-white md:text-6xl">Pilar yang hadir<br><span class="text-gold-gradient">di balik banyak cerita.</span></h1>
-        <p class="mt-6 max-w-2xl leading-7 text-white/60">Dokumentasi pilihan dari event yang kami dukung bersama klien dan mitra.</p>
+        <p class="text-xs uppercase tracking-[.3em] text-gold">Dokumentasi event</p>
+        <h1 class="mt-4 max-w-3xl font-heading text-4xl font-bold text-white md:text-6xl">Dukungan produksi<br><span class="text-gold-gradient">di berbagai acara.</span></h1>
+        <p class="mt-6 max-w-2xl leading-7 text-white/60">Lihat dokumentasi acara yang telah dipublikasikan. Untuk kebutuhan perlengkapan event, tim kami siap membantu Anda merencanakannya.</p>
         <form method="GET" class="mt-8 flex flex-col gap-3 sm:flex-row">
             <label class="sr-only" for="event-type">Jenis acara</label>
             <select id="event-type" name="jenis" class="form-dark max-w-sm">
@@ -41,7 +41,10 @@
             </div>
             <div class="mt-10">{{ $portfolios->links() }}</div>
         @else
-            <p class="border border-white/10 p-10 text-center text-white/60">Dokumentasi untuk pilihan ini akan segera ditambahkan.</p>
+            <div class="border border-white/10 p-10 text-center">
+                <p class="text-white/70">Belum ada dokumentasi event yang dapat ditampilkan.</p>
+                <a href="{{ route('catalog.index') }}" class="mt-5 inline-block text-xs uppercase tracking-widest text-gold">Jelajahi katalog perlengkapan &rarr;</a>
+            </div>
         @endif
     </div>
 </section>

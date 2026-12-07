@@ -32,7 +32,7 @@ class HomeController extends Controller
             ->orderBy('name')
             ->take(8)
             ->get();
-        $featuredPortfolios = Portfolio::featured()->take(6)->get();
+        $featuredPortfolios = Portfolio::featured()->documented()->take(6)->get();
         $testimonials = Testimonial::featured()->take(5)->get();
         $clients = Client::active()->get();
         $latestPosts = BlogPost::with('blogCategory')->published()->take(3)->get();

@@ -5,9 +5,11 @@ namespace Tests\Feature;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\Category;
+use App\Models\Client;
 use App\Models\Portfolio;
 use App\Models\Product;
 use App\Models\SiteSetting;
+use App\Models\Testimonial;
 use App\Models\User;
 use Database\Seeders\BlogSeeder;
 use Database\Seeders\CategorySeeder;
@@ -117,6 +119,66 @@ class PublicPagesTest extends TestCase
         $this->get('/api/whatsapp/numbers')->assertNotFound();
     }
 
+    public function test_portfolios_without_event_photos_are_not_published(): void
+    {
+        $this->withoutVite();
+        $portfolio = Portfolio::create([
+            'title' => 'Acara Tanpa Dokumentasi',
+            'slug' => 'acara-tanpa-dokumentasi',
+            'event_type' => 'Pameran',
+            'location' => 'Jakarta',
+            'event_date' => '2025-01-15',
+            'description' => 'Acara yang belum memiliki foto dokumentasi.',
+            'is_active' => true,
+        ]);
+
+        $this->get(route('portfolio.index'))
+            ->assertOk()
+            ->assertDontSee('Acara Tanpa Dokumentasi')
+            ->assertSee('Belum ada dokumentasi event yang dapat ditampilkan.');
+        $this->get(route('portfolio.show', $portfolio))->assertNotFound();
+        $this->get('/sitemap.xml')->assertOk()->assertDontSee('acara-tanpa-dokumentasi');
+    }
+
+    public function test_sample_portfolio_testimonial_and_client_records_are_deactivated(): void
+    {
+        $portfolio = Portfolio::create([
+            'title' => '[CONTOH] Wedding Ballroom — isi nama acara sebenarnya',
+            'slug' => 'grand-wedding-siti-budi-sheraton-jakarta',
+            'client' => '[CONTOH KLIEN] Ganti dengan nama dan izin publikasi',
+            'event_type' => 'Wedding',
+            'location' => '[CONTOH LOKASI] Isi venue dan kota sebenarnya',
+            'event_date' => '2024-09-15',
+            'description' => '[KONTEN CONTOH — GANTI] Contoh ringkasan acara.',
+            'content' => 'PLACEHOLDER PORTOFOLIO — Ganti dengan dokumentasi acara.',
+            'is_featured' => true,
+            'is_active' => true,
+        ]);
+        $testimonial = Testimonial::create([
+            'client_name' => '[CONTOH] Nama klien 1',
+            'client_title' => 'Placeholder — ganti dengan identitas berizin',
+            'event_type' => 'Wedding',
+            'content' => 'PLACEHOLDER TESTIMONI — Ganti dengan kutipan asli.',
+            'rating' => 5,
+            'is_featured' => true,
+            'is_active' => true,
+        ]);
+        $client = Client::create([
+            'name' => '[CONTOH] Nama klien 01',
+            'is_active' => true,
+        ]);
+
+        $this->seed([
+            PortfolioSeeder::class,
+            TestimonialSeeder::class,
+            ClientSeeder::class,
+        ]);
+
+        $this->assertFalse($portfolio->fresh()->is_active);
+        $this->assertFalse($testimonial->fresh()->is_active);
+        $this->assertFalse($client->fresh()->is_active);
+    }
+
     public function test_seeded_public_catalog_content_and_sitemap_render(): void
     {
         $this->withoutVite();
@@ -137,12 +199,21 @@ class PublicPagesTest extends TestCase
             Product::where('slug', 'ac-standing-5-pk')->firstOrFail()->getMedia('images')
         );
         $this->assertSame('24 jam, setiap hari', SiteSetting::get('operating_hours'));
+        $this->assertSame('Jabodetabek', SiteSetting::get('service_areas'));
         $this->assertSame(2, BlogPost::published()->count());
+        $this->assertSame(0, Portfolio::active()->count());
+        $this->assertSame(0, Testimonial::active()->count());
+        $this->assertSame(0, Client::active()->count());
         $tentPost = BlogPost::published()->where('title', 'like', '%Tenda%')->firstOrFail();
         $generatorPost = BlogPost::published()->where('title', 'like', '%Genset%')->firstOrFail();
         $this->assertTrue($tentPost->hasMedia('featured_image'));
         $this->assertTrue($generatorPost->hasMedia('featured_image'));
-        $home = $this->get('/')->assertOk()->assertSee('[CONTOH] Nama klien 01');
+        $home = $this->get('/')
+            ->assertOk()
+            ->assertDontSee('[CONTOH]')
+            ->assertDontSee('PLACEHOLDER')
+            ->assertSee('24/7')
+            ->assertSee('Jabodetabek');
         foreach ([
             'AC Standing 5 PK',
             'AC Portable 1.5 PK',
@@ -173,14 +244,20 @@ class PublicPagesTest extends TestCase
             ->assertSee('Peta lokasi Aliman Pilar Production')
             ->assertSee('Jalan Serut No.78 Pondok Ranggon, Cipayung Jakarta Timur');
         $this->get(route('catalog.show', Product::withImages()->firstOrFail()))->assertOk();
-        $this->get(route('portfolio.index'))->assertOk();
-        $this->get(route('portfolio.show', Portfolio::firstOrFail()))->assertOk();
+        $this->get(route('portfolio.index'))
+            ->assertOk()
+            ->assertSee('Belum ada dokumentasi event yang dapat ditampilkan.')
+            ->assertSee('Jelajahi katalog perlengkapan');
         $this->get(route('blog.show', BlogPost::published()->firstOrFail()))->assertOk();
         $this->get(route('blog.index'))
             ->assertOk()
             ->assertSee('Panduan acara')
             ->assertDontSee('[CONTOH] 7 Tips')
             ->assertDontSee('[CONTOH] Panduan Menghitung');
+        $this->get(route('privacy-policy'))
+            ->assertOk()
+            ->assertDontSee('Draf contoh')
+            ->assertDontSee('Ganti seluruh keterangan contoh');
         $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml');
     }
 

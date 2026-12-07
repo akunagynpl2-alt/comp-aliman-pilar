@@ -53,7 +53,7 @@ class SitemapController extends Controller
         }
 
         // Portfolios
-        foreach (Portfolio::active()->get() as $portfolio) {
+        foreach (Portfolio::active()->documented()->get() as $portfolio) {
             $sitemap->add(Url::create(route('portfolio.show', $portfolio->slug))
                 ->setLastModificationDate($portfolio->updated_at)
                 ->setPriority(0.7)->setChangeFrequency('monthly'));

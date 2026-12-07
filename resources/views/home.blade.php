@@ -39,9 +39,8 @@
     <div class="section-inner grid grid-cols-2 gap-6 text-center md:grid-cols-4">
         <div><p class="font-heading text-3xl text-gold">{{ $categories->count() }}</p><p class="mt-1 text-[.6rem] uppercase tracking-[.18em] text-white/45">Kategori produk</p></div>
         <div><p class="font-heading text-3xl text-gold">{{ $totalProducts }}</p><p class="mt-1 text-[.6rem] uppercase tracking-[.18em] text-white/45">Pilihan produk</p></div>
-        <div><p class="font-heading text-3xl text-gold">{{ $featuredPortfolios->count() }}</p><p class="mt-1 text-[.6rem] uppercase tracking-[.18em] text-white/45">Dokumentasi unggulan</p></div>
-        <div><p class="font-heading text-3xl text-gold">{{ $clients->count() }}</p><p class="mt-1 text-[.6rem] uppercase tracking-[.18em] text-white/45">Klien/mitra terdaftar*</p></div>
-        <p class="col-span-full text-[.6rem] text-white/35">*Konten klien, testimoni, dan portofolio yang ditandai [CONTOH] harus diganti atau dihapus sebelum publikasi.</p>
+        <div><p class="font-heading text-3xl text-gold">24/7</p><p class="mt-1 text-[.6rem] uppercase tracking-[.18em] text-white/45">Jam operasional</p></div>
+        <div><p class="font-heading text-2xl text-gold">Jabodetabek</p><p class="mt-1 text-[.6rem] uppercase tracking-[.18em] text-white/45">Cakupan layanan</p></div>
     </div>
 </section>
 
@@ -125,18 +124,18 @@
     </div>
 </section>
 
+@if($featuredPortfolios->isNotEmpty())
 <section class="section-wrap bg-charcoal">
     <div class="section-inner">
         <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div><p class="text-xs uppercase tracking-[.3em] text-gold">IV — Dokumentasi</p><h2 class="mt-3 font-heading text-3xl text-white md:text-5xl">Pilar yang sama,<br>cerita acara yang beragam.</h2></div>
             <a href="{{ route('portfolio.index') }}" class="text-xs uppercase tracking-[.2em] text-gold hover:text-white">Seluruh portofolio &rarr;</a>
         </div>
-        @if($featuredPortfolios->isNotEmpty())
             <div class="grid gap-4 md:grid-cols-12">
                 @foreach($featuredPortfolios->take(4) as $index => $portfolio)
                     <article class="{{ $index === 0 ? 'md:col-span-7 md:row-span-2' : 'md:col-span-5' }} group relative min-h-64 overflow-hidden bg-charcoal-100">
                         <a href="{{ route('portfolio.show', $portfolio) }}" class="absolute inset-0">
-                            <img src="{{ $portfolio->getCoverUrl('large') }}" alt="Placeholder dokumentasi {{ $portfolio->title }} — ganti dengan foto event asli" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                            <img src="{{ $portfolio->getCoverUrl('large') }}" alt="Dokumentasi {{ $portfolio->title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                             <span class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent"></span>
                             <span class="absolute bottom-0 p-6">
                                 <span class="text-[.6rem] uppercase tracking-[.25em] text-gold">{{ $portfolio->event_type }} · {{ $portfolio->location }}</span>
@@ -147,11 +146,9 @@
                     </article>
                 @endforeach
             </div>
-        @else
-            <p class="border border-white/[.06] p-8 text-white/55">Dokumentasi akan ditambahkan setelah portofolio tersedia.</p>
-        @endif
     </div>
 </section>
+@endif
 
 <section class="border-y border-gold/15 bg-charcoal-100 py-16 md:py-20">
     <div class="section-inner grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
@@ -190,7 +187,7 @@
 @if($clients->isNotEmpty())
 <section class="border-y border-white/[.06] bg-charcoal-100 py-12">
     <div class="section-inner">
-        <p class="mb-7 text-center text-[.6rem] uppercase tracking-[.3em] text-white/40">Klien & mitra — ganti contoh sebelum publikasi</p>
+        <p class="mb-7 text-center text-[.6rem] uppercase tracking-[.3em] text-white/40">Klien & mitra</p>
         <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
             @foreach($clients as $client)
                 <span class="font-heading text-sm text-white/45">{{ $client->name }}</span>
@@ -204,14 +201,14 @@
     <div class="section-inner grid items-start gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
         <div class="max-w-lg">
             <p class="flex items-center gap-3 text-xs uppercase tracking-[.3em] text-gold"><span class="h-px w-8 bg-gold"></span> Jangkauan layanan</p>
-            <h2 class="mt-5 font-heading text-3xl leading-tight text-white md:text-4xl">Dukungan produksi, dekat dengan lokasi acara Anda.</h2>
-            <p class="mt-5 leading-7 text-white/55">Kami melayani berbagai kebutuhan event. Jangkauan pengiriman dan kesiapan tim dikonfirmasi berdasarkan alamat, akses venue, serta jadwal acara.</p>
+            <h2 class="mt-5 font-heading text-3xl leading-tight text-white md:text-4xl">Dukungan produksi untuk event Jabodetabek.</h2>
+            <p class="mt-5 leading-7 text-white/55">Cakupan layanan utama kami meliputi Jabodetabek. Ketersediaan pengiriman dan kesiapan tim dikonfirmasi berdasarkan alamat, akses venue, serta jadwal acara.</p>
         </div>
         <div class="overflow-hidden rounded-xl border border-gold/20 bg-charcoal-100 shadow-[0_20px_60px_rgba(0,0,0,.28)]">
             <div class="grid gap-6 p-5 sm:grid-cols-2 sm:p-7">
                 <div class="min-w-0">
                     <p class="text-[.65rem] uppercase tracking-[.22em] text-gold">Cakupan layanan</p>
-                    <p class="mt-3 text-sm leading-6 text-white/75">{{ $settings['service_areas'] ?: 'Hubungi tim kami untuk mengecek jangkauan layanan.' }}</p>
+                    <p class="mt-3 text-sm leading-6 text-white/75">{{ $settings['service_areas'] ?: 'Jabodetabek' }}</p>
                 </div>
                 <div class="min-w-0 border-t border-white/[.06] pt-5 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
                     <p class="text-[.65rem] uppercase tracking-[.22em] text-gold">Alamat kantor</p>

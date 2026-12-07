@@ -11,7 +11,7 @@
                 <div><p class="text-xs uppercase tracking-widest text-gold">WhatsApp</p><p class="mt-1 text-white">{{ $primaryWa?->number ?? $settings['phone_main'] ?? 'Nomor belum diatur' }}</p></div>
                 <div><p class="text-xs uppercase tracking-widest text-gold">Alamat</p><p class="mt-1 leading-6 text-white/65">{{ $settings['address'] ?: 'Alamat kantor belum diatur' }}</p></div>
                 <div><p class="text-xs uppercase tracking-widest text-gold">Email</p><p class="mt-1 text-white">{{ $settings['email'] ?: 'Email belum diatur' }}</p></div>
-                <div><p class="text-xs uppercase tracking-widest text-gold">Area layanan</p><p class="mt-1 leading-6 text-white/65">{{ $settings['service_areas'] ?: 'Area layanan akan diperbarui.' }}</p></div>
+                <div><p class="text-xs uppercase tracking-widest text-gold">Area layanan</p><p class="mt-1 leading-6 text-white/65">{{ $settings['service_areas'] ?: 'Jabodetabek' }}</p></div>
                 <div><p class="text-xs uppercase tracking-widest text-gold">Jam operasional</p><p class="mt-1 leading-6 text-white/65">{{ $settings['operating_hours'] ?: '24 jam, setiap hari' }}</p></div>
             </div>
         </div>
@@ -72,7 +72,7 @@
                 </div>
                 <div>
                     <label for="needs" class="mb-2 block text-sm text-white/75">Kebutuhan perlengkapan *</label>
-                    <textarea id="needs" name="needs" rows="5" required maxlength="2000" class="form-dark" placeholder="Contoh: tenda, flooring, sound system, kebutuhan kapasitas...">{{ old('needs') }}</textarea>
+                    <textarea id="needs" name="needs" rows="5" required maxlength="2000" class="form-dark" placeholder="Tuliskan kebutuhan perlengkapan, kapasitas, dan dukungan teknis yang diperlukan...">{{ old('needs') }}</textarea>
                     @error('needs')<p class="mt-2 text-xs text-red-300">{{ $message }}</p>@enderror
                 </div>
                 <button type="submit" class="btn-gold w-full justify-center">Kirim & lanjut konsultasi</button>

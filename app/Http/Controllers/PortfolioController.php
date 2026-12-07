@@ -12,7 +12,7 @@ class PortfolioController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Portfolio::active();
+        $query = Portfolio::active()->documented();
 
         if ($request->filled('jenis')) {
             $query->where('event_type', $request->jenis);
@@ -21,6 +21,8 @@ class PortfolioController extends Controller
         $portfolios = $query->paginate(9)->withQueryString();
         $eventTypes = Portfolio::query()
             ->whereRaw('is_active IS TRUE')
+            ->whereHas('media', fn ($query) => $query
+                ->whereIn('collection_name', ['cover', 'images']))
             ->whereNotNull('event_type')
             ->select('event_type')
             ->distinct()
@@ -28,17 +30,21 @@ class PortfolioController extends Controller
             ->pluck('event_type');
 
         SEOMeta::setTitle('Portofolio Event | Aliman Pilar Production');
-        SEOMeta::setDescription('Lihat portofolio event kami: wedding, corporate, festival, pameran, dan konser. Ratusan event sukses, ribuan tamu puas.');
+        SEOMeta::setDescription('Lihat dokumentasi event yang telah dipublikasikan oleh Aliman Pilar Production. Konsultasikan kebutuhan perlengkapan acara Anda dengan tim kami.');
 
         return view('portfolio.index', compact('portfolios', 'eventTypes'));
     }
 
     public function show(Portfolio $portfolio)
     {
-        abort_unless($portfolio->is_active, 404);
+        abort_unless(
+            $portfolio->is_active
+                && ($portfolio->getFirstMedia('cover') || $portfolio->getFirstMedia('images')),
+            404
+        );
 
         $whatsappNumbers = WhatsappNumber::active()->get();
-        $relatedPortfolios = Portfolio::active()
+        $relatedPortfolios = Portfolio::active()->documented()
             ->where('event_type', $portfolio->event_type)
             ->where('id', '!=', $portfolio->id)
             ->take(3)->get();

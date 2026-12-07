@@ -31,13 +31,13 @@ class SiteSettingSeeder extends Seeder
             ['key' => 'youtube',             'value' => '',                                 'group' => 'contact', 'type' => 'text',    'label' => 'YouTube'],
 
             // Stats
-            ['key' => 'stat_events',         'value' => 'Isi data terverifikasi',            'group' => 'stats',   'type' => 'text',    'label' => 'Jumlah Event (ganti sebelum publikasi)'],
-            ['key' => 'stat_years',          'value' => 'Isi data terverifikasi',            'group' => 'stats',   'type' => 'text',    'label' => 'Tahun Pengalaman (ganti sebelum publikasi)'],
-            ['key' => 'stat_clients',        'value' => 'Isi data terverifikasi',            'group' => 'stats',   'type' => 'text',    'label' => 'Klien (ganti sebelum publikasi)'],
-            ['key' => 'stat_products',       'value' => 'Isi data terverifikasi',            'group' => 'stats',   'type' => 'text',    'label' => 'Unit Peralatan (ganti sebelum publikasi)'],
+            ['key' => 'stat_events',         'value' => '',                                 'group' => 'stats',   'type' => 'text',    'label' => 'Jumlah Event'],
+            ['key' => 'stat_years',          'value' => '',                                 'group' => 'stats',   'type' => 'text',    'label' => 'Tahun Pengalaman'],
+            ['key' => 'stat_clients',        'value' => '',                                 'group' => 'stats',   'type' => 'text',    'label' => 'Jumlah Klien'],
+            ['key' => 'stat_products',       'value' => '',                                 'group' => 'stats',   'type' => 'text',    'label' => 'Jumlah Unit Peralatan'],
 
             // Service areas
-            ['key' => 'service_areas',       'value' => 'Isi kota dan wilayah layanan resmi', 'group' => 'general', 'type' => 'text', 'label' => 'Area Layanan (ganti sebelum publikasi)'],
+            ['key' => 'service_areas',       'value' => 'Jabodetabek',                       'group' => 'general', 'type' => 'text', 'label' => 'Cakupan Layanan'],
 
             // Hero
             ['key' => 'hero_headline',       'value' => 'Fondasi kuat untuk acara besar.',   'group' => 'hero', 'type' => 'textarea', 'label' => 'Hero Headline'],
