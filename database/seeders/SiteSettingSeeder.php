@@ -26,9 +26,7 @@ class SiteSettingSeeder extends Seeder
             ['key' => 'email_secondary',     'value' => '',                                      'group' => 'contact', 'type' => 'text',    'label' => 'Email Penjualan'],
             ['key' => 'phone_main',          'value' => '628119275730',                          'group' => 'contact', 'type' => 'text',    'label' => 'Telepon Utama'],
             ['key' => 'operating_hours',     'value' => '24 jam, setiap hari',                    'group' => 'contact', 'type' => 'textarea', 'label' => 'Jam Operasional Perusahaan'],
-            ['key' => 'instagram',           'value' => '',                                      'group' => 'contact', 'type' => 'text',    'label' => 'Instagram resmi'],
-            ['key' => 'facebook',            'value' => '',                                 'group' => 'contact', 'type' => 'text',    'label' => 'Facebook'],
-            ['key' => 'youtube',             'value' => '',                                 'group' => 'contact', 'type' => 'text',    'label' => 'YouTube'],
+            ['key' => 'tiktok',              'value' => 'https://www.tiktok.com/@alimanpilarproduction?_r=1&_t=ZS-9C1Y3Yg6d68', 'group' => 'contact', 'type' => 'text', 'label' => 'TikTok resmi'],
 
             // Stats
             ['key' => 'stat_events',         'value' => '',                                 'group' => 'stats',   'type' => 'text',    'label' => 'Jumlah Event'],

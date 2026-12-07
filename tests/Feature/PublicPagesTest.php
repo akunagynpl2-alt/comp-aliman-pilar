@@ -319,6 +319,24 @@ class PublicPagesTest extends TestCase
         ]);
     }
 
+    public function test_footer_shows_only_the_official_tiktok_social_link(): void
+    {
+        $this->withoutVite();
+
+        $this->assertDatabaseHas('site_settings', [
+            'key' => 'tiktok',
+            'value' => 'https://www.tiktok.com/@alimanpilarproduction?_r=1&_t=ZS-9C1Y3Yg6d68',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('aria-label="TikTok"', false)
+            ->assertSee('www.tiktok.com/@alimanpilarproduction', false)
+            ->assertDontSee('aria-label="Instagram"', false)
+            ->assertDontSee('aria-label="Facebook"', false)
+            ->assertDontSee('aria-label="YouTube"', false);
+    }
+
     public function test_whatsapp_cta_links_directly_to_active_number_without_a_popup(): void
     {
         $this->withoutVite();

@@ -14,7 +14,12 @@ class SettingController extends Controller
 {
     public function index(): View
     {
-        $settings = SiteSetting::query()->orderBy('group')->orderBy('id')->get()->groupBy('group');
+        $settings = SiteSetting::query()
+            ->whereNotIn('key', ['instagram', 'facebook', 'youtube'])
+            ->orderBy('group')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('group');
 
         return view('admin.settings.index', compact('settings'));
     }
@@ -27,7 +32,10 @@ class SettingController extends Controller
             ]);
         }
 
-        $allowedKeys = SiteSetting::query()->pluck('key')->all();
+        $allowedKeys = SiteSetting::query()
+            ->whereNotIn('key', ['instagram', 'facebook', 'youtube'])
+            ->pluck('key')
+            ->all();
         $submittedKeys = array_keys($request->input('settings', []));
         $unknownKeys = array_diff($submittedKeys, $allowedKeys);
 
@@ -46,7 +54,7 @@ class SettingController extends Controller
             $rules["settings.{$key}"] = match ($key) {
                 'email', 'email_secondary' => ['nullable', 'email', 'max:255'],
                 'phone_main' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+\s().-]+$/'],
-                'instagram', 'facebook', 'youtube' => ['nullable', 'url:https', 'max:255'],
+                'tiktok' => ['nullable', 'url:https', 'max:255'],
                 'google_maps_embed' => ['nullable', 'url:https', 'max:2000'],
                 'google_analytics_id' => ['nullable', 'regex:/^G-[A-Z0-9]+$/i', 'max:30'],
                 default => ['nullable', 'string', 'max:5000'],

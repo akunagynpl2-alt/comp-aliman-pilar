@@ -6,6 +6,7 @@ use App\Models\BlogPost;
 use App\Models\Category;
 use App\Models\Portfolio;
 use App\Models\Product;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\ProductSeeder;
@@ -159,26 +160,43 @@ class AdminWorkflowTest extends TestCase
         }
     }
 
-    public function test_site_settings_validate_email_phone_and_https_urls(): void
+    public function test_site_settings_only_expose_tiktok_and_validate_https_urls(): void
     {
         $this->withoutVite();
         $this->seed(SiteSettingSeeder::class);
+        SiteSetting::create([
+            'key' => 'instagram',
+            'value' => 'https://instagram.com/alimanpilarproduction',
+            'group' => 'contact',
+            'type' => 'text',
+            'label' => 'Instagram resmi',
+        ]);
         $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.pengaturan.index'))
+            ->assertOk()
+            ->assertSee('TikTok resmi')
+            ->assertDontSee('Instagram resmi');
 
         $this->actingAs($admin)
             ->post(route('admin.pengaturan.update'), [
                 'settings' => [
                     'email' => 'not-an-email',
                     'phone_main' => 'call-me',
-                    'instagram' => 'javascript:alert(1)',
+                    'tiktok' => 'http://www.tiktok.com/@alimanpilarproduction',
                 ],
             ])
             ->assertSessionHasErrors([
                 'settings.email',
                 'settings.phone_main',
-                'settings.instagram',
+                'settings.tiktok',
             ]);
 
-        $this->assertDatabaseHas('site_settings', ['key' => 'email', 'value' => '']);
+        $this->post(route('admin.pengaturan.update'), [
+            'settings' => ['instagram' => 'javascript:alert(1)'],
+        ])->assertSessionHasErrors('settings');
+
+        $this->assertDatabaseHas('site_settings', ['key' => 'email', 'value' => 'pilarproduction@gmail.com']);
     }
 }
