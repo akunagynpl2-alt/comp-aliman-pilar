@@ -33,8 +33,14 @@ class HomeController extends Controller
             ->take(8)
             ->get();
         $featuredPortfolios = Portfolio::featured()->documented()->take(6)->get();
-        $testimonials = Testimonial::featured()->take(5)->get();
-        $clients = Client::active()->get();
+        $testimonials = Testimonial::featured()
+            ->where('client_name', 'not like', '[CONTOH]%')
+            ->where('content', 'not like', 'PLACEHOLDER%')
+            ->take(5)
+            ->get();
+        $clients = Client::active()
+            ->where('name', 'not like', '[CONTOH]%')
+            ->get();
         $latestPosts = BlogPost::with('blogCategory')->published()->take(3)->get();
         $totalProducts = (clone $productsWithPhotos)->count();
 

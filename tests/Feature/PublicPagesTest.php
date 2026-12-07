@@ -168,6 +168,12 @@ class PublicPagesTest extends TestCase
             'is_active' => true,
         ]);
 
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('PLACEHOLDER TESTIMONI')
+            ->assertDontSee('[CONTOH] Nama klien 01')
+            ->assertSee('Rencana produksi dimulai dari kebutuhan Anda.');
+
         $this->seed([
             PortfolioSeeder::class,
             TestimonialSeeder::class,
